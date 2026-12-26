@@ -1,0 +1,21 @@
+filters:
+  and:
+    - '!file.inFolder("Private")'
+    - '!file.inFolder("Templates")'
+    - or:
+        - type == "decision"
+        - typ == "decision"
+    - status != "accepted"
+    - status != "superseded"
+    - status != "rejected"
+views:
+  - type: table
+    name: Open decisions
+    order:
+      - file.name
+      - status
+      - date
+      - owner
+    sort:
+      - property: date
+        direction: DESC

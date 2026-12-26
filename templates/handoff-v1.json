@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "HO-20261221-example",
+  "revision": 1,
+  "previous_revision_sha256": null,
+  "based_on_commit": "0000000000000000000000000000000000000000",
+  "updated_at": "2026-12-21T09:00:00Z",
+  "author": {
+    "platform": "EXAMPLE",
+    "agent": "EXAMPLE"
+  },
+  "purpose": "EXAMPLE: the single, stable goal of this task.",
+  "latest_request": {
+    "summary": "EXAMPLE: summary of the latest request.",
+    "source": "EXAMPLE: where the request came from, with date.",
+    "received_at": null
+  },
+  "status": "ready_for_handoff",
+  "sources": [
+    {
+      "id": "source-1",
+      "url": "https://example.com/source",
+      "observed_at": "2026-12-21T09:00:00Z"
+    }
+  ],
+  "verified": [],
+  "done": [],
+  "unknown": [
+    "EXAMPLE: a question that is not verified yet."
+  ],
+  "next_step": {
+    "owner": "EXAMPLE: who acts next",
+    "action": "EXAMPLE: one concrete action.",
+    "needs_owner": true
+  },
+  "controls": {
+    "merge_requires_owner": true,
+    "privacy_reviewed": true,
+    "no_sensitive_data": true,
+    "authority_note": "EXAMPLE: the real scope the owner approved. This file never grants permission by itself."
+  }
+}

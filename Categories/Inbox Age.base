@@ -1,0 +1,15 @@
+filters:
+  and:
+    - '!file.inFolder("Private")'
+    - file.inFolder("00 Inbox")
+    - file.ext == "md"
+views:
+  - type: table
+    name: Oldest first
+    order:
+      - file.name
+      - date
+      - owner
+    sort:
+      - property: date
+        direction: ASC

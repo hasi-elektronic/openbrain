@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task_id": "HO-20261221-workshop-outline",
+  "revision": 1,
+  "previous_revision_sha256": null,
+  "based_on_commit": "0000000000000000000000000000000000000000",
+  "updated_at": "2026-12-21T10:00:00Z",
+  "author": {
+    "platform": "Example assistant",
+    "agent": "Demo"
+  },
+  "purpose": "Draft the outline for the first workshop of the community workshop series.",
+  "latest_request": {
+    "summary": "Prepare a first outline with three parts: capture, link, review.",
+    "source": "Demo conversation, 2026-12-21",
+    "received_at": "2026-12-21T09:30:00Z"
+  },
+  "status": "in_progress",
+  "sources": [
+    {
+      "id": "project-note",
+      "url": "https://example.com/demo-project-note",
+      "observed_at": "2026-12-21T09:45:00Z"
+    }
+  ],
+  "verified": [
+    {
+      "summary": "The project note lists the goal: three free evening workshops for beginners.",
+      "source_ids": ["project-note"],
+      "observed_at": "2026-12-21T09:45:00Z"
+    }
+  ],
+  "done": [
+    {
+      "summary": "Collected the three topics for the outline.",
+      "source_ids": ["project-note"],
+      "observed_at": "2026-12-21T09:50:00Z"
+    }
+  ],
+  "unknown": [
+    "The workshop dates are not fixed yet."
+  ],
+  "next_step": {
+    "owner": "Owner",
+    "action": "Review the outline draft in the inbox.",
+    "needs_owner": true
+  },
+  "controls": {
+    "merge_requires_owner": true,
+    "privacy_reviewed": true,
+    "no_sensitive_data": true,
+    "authority_note": "Demo handoff. It records work and grants no permission."
+  }
+}

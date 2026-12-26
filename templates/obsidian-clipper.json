@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "OpenBrain - Web Clipping (Inbox)",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title|safe_name}}",
+  "path": "00 Inbox",
+  "noteContentFormat": "# {{title}}\n\n**Source:** [{{title}}]({{url}})\n**Author:** {{author}}\n**Published:** {{published|date:\"YYYY-MM-DD\"}}\n\n## Clipped Content\n\n{{content}}\n",
+  "properties": [
+    { "name": "title", "value": "{{title}}", "type": "text" },
+    { "name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+    { "name": "type", "value": "source", "type": "text" },
+    { "name": "source", "value": "{{url}}", "type": "text" },
+    { "name": "author", "value": "{{author}}", "type": "text" },
+    { "name": "published", "value": "{{published|date:\"YYYY-MM-DD\"}}", "type": "date" },
+    { "name": "categories", "value": "[[Categories/Knowledge|Knowledge]]", "type": "multitext" },
+    { "name": "tags", "value": "clippings, inbox", "type": "multitext" }
+  ],
+  "triggers": [],
+  "context": ""
+}

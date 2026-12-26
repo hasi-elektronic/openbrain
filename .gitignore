@@ -1,0 +1,27 @@
+# Private notes never leave your computer.
+# Only the placeholder README inside Private/ is tracked.
+/Private/*
+!/Private/README.md
+Private/*
+!Private/README.md
+
+# Secrets and local config
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*[Pp]assw*
+
+# Obsidian per-device state
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+
+# OS and tooling noise
+.DS_Store
+Thumbs.db
+*.tmp
+__pycache__/
+*.pyc
+.venv/
