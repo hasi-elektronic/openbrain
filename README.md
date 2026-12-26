@@ -2,7 +2,9 @@
 
 # OpenBrain
 
-**An Obsidian vault that people and AI assistants can share without losing track of what is true.**
+**A GitHub repository that is the shared brain for every AI model, with Obsidian as the local visual workspace on top of it.**
+
+GitHub is the single source of truth. ChatGPT, Claude, Gemini, Grok and local models all read from the same repository and propose their updates there. Every change keeps its full version history, arrives as a pull request, and passes automated checks before it can reach `main`. Obsidian opens that exact same plain-Markdown Git repository on your computer: it is the fast local interface for reading, writing, following graph links and opening Bases dashboards.
 
 Capture anything in one inbox. Let one curator file it. Keep decisions, projects and sources linked. Hand work from one AI session (or one assistant) to the next with a small, checkable handoff file. Nothing reaches the main branch without review.
 
@@ -11,13 +13,26 @@ Capture anything in one inbox. Let one curator file it. Keep decisions, projects
 ![Python](https://img.shields.io/badge/scripts-Python%203%20stdlib-3776ab)
 ![No plugins required](https://img.shields.io/badge/community%20plugins-none%20required-2ea44f)
 
-Maintained by [HASI Elektronic](https://hasi-elektronic.de), Vaihingen an der Enz, Germany.
+Maintained by [HASI Elektronic](https://hasi-elektronic.de).
 
-> Türkçe: Obsidian ve yapay zekâ asistanları için sade bir ikinci beyin şablonu. Her şey önce gelen kutusuna düşer, tek bir küratör notları yerleştirir, kararlar ve projeler bağlantılı kalır. Ayrıntılar aşağıda İngilizcedir.
+> Türkçe: Asıl ortak beyin GitHub'dır: bütün yapay zekâ modelleri aynı depoyu okur ve değişiklikleri pull request ile önerir. Obsidian, aynı Git deposunun üstünde senin görsel çalışma ekranındır. Her şey önce gelen kutusuna düşer, tek bir küratör notları yerleştirir, kararlar ve projeler bağlantılı kalır. Ayrıntılar aşağıda İngilizcedir.
 >
-> Deutsch: Eine schlanke Vorlage für ein zweites Gehirn mit Obsidian und KI-Assistenten. Alles landet zuerst im Eingang, eine kuratierende Person ordnet die Notizen ein, Entscheidungen und Projekte bleiben verknüpft.
+> Deutsch: Das gemeinsame Gehirn ist GitHub: Alle KI-Modelle lesen dasselbe Repository und schlagen Änderungen per Pull Request vor. Obsidian ist die lokale visuelle Oberfläche auf genau diesem Git-Repository. Alles landet zuerst im Eingang, eine kuratierende Person ordnet die Notizen ein, Entscheidungen und Projekte bleiben verknüpft.
 
 ---
+
+## GitHub is the brain, Obsidian is the interface
+
+Two layers, one repository:
+
+| | GitHub — the brain | Obsidian — the interface |
+| --- | --- | --- |
+| Role | Single source of truth for people and every AI model | Fast local workspace for the human |
+| Who uses it | You, and ChatGPT, Claude, Gemini, Grok and local models, which read from it and propose updates to it | You, to read, write, browse the graph and open Bases dashboards |
+| What it adds | Full version history, pull request review before `main`, automated Python vault and handoff checks, secret scanning, and one shared state that keeps all models in sync | Comfortable editing of the same plain-Markdown files, backlinks, graph view and Bases views |
+| Where the truth lives | On `main`, after review | Nowhere separate: Obsidian shows the files that Git tracks |
+
+Obsidian does not hold a second copy of your knowledge. It opens the working copy of the Git repository, so what is on `main` in GitHub is what counts. When an assistant wants to change something, it opens a pull request; the checks run; you review and merge. The next assistant, whichever model it is, then reads the merged result.
 
 ## Why this template
 
@@ -47,9 +62,15 @@ flowchart LR
     P["Projects<br/>one card per project"] --- N
     AI -. "reads and writes" .-> H["Handoffs<br/>JSON snapshots per task"]
     X["Private<br/>git-ignored, never committed"]
-    PR["Pull request + checks"] --> M["main"]
-    N --> PR
+    N --> PR["Pull request<br/>review + vault and handoff checks + secret scan"]
+    H --> PR
+    PR --> G[("GitHub main<br/>single source of truth")]
+    G -. "same files" .-> O["Obsidian<br/>local visual interface"]
+    A -. "reads and writes" .-> O
+    AI -. "read the shared brain" .-> G
 ```
+
+GitHub `main` is the centre: every change passes through a pull request and the checks before it lands there, and both Obsidian and every AI assistant work from that same state.
 
 ## Folder tour
 
@@ -81,7 +102,7 @@ flowchart LR
 1. **Get the files.** Click **Use this template** on GitHub, or clone the repository:
    ```bash
    git clone https://github.com/hasi-elektronic/openbrain.git my-openbrain
-   cd my-second-brain
+   cd my-openbrain
    ```
 2. **Open it in Obsidian.** Choose *Open folder as vault* and pick the folder. The demo notes show a working vault right away.
 3. **Turn on two core plugins.** In *Settings → Core plugins*, enable **Templates** and **Bases**. Both ship with Obsidian; no community plugins are needed.
