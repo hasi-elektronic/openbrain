@@ -16,7 +16,7 @@ import unicodedata
 
 ALLOWED_TOP = {
     "00 Inbox", "Notes", "Sources", "Daily", "Categories", "Projects", "Templates",
-    "Attachments", "Archive", "Handoffs", "Private", "docs", "scripts", "templates",
+    "Attachments", "assets", "Archive", "Handoffs", "Private", "docs", "scripts", "templates",
     "tests", ".github", ".git", ".obsidian",
 }
 NOTE_DIRS = ("00 Inbox", "Notes", "Sources", "Daily")

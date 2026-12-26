@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/openbrain-banner.png" alt="OpenBrain — Plain-text Obsidian second brain for AI agents" width="100%" /></p>
+
 # OpenBrain
 
 **An Obsidian vault that people and AI assistants can share without losing track of what is true.**
