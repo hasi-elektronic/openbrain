@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_handoffs  # noqa: E402
 import check_vault  # noqa: E402
+import find_latest_status  # noqa: E402
 import vault_maintenance  # noqa: E402
 
 
@@ -55,6 +56,11 @@ class TestTemplateVault(unittest.TestCase):
 
     def test_template_passes_handoff_check(self):
         self.assertEqual(check_handoffs.run(ROOT), [])
+
+    def test_template_latest_status_note(self):
+        path, errors = find_latest_status.run(ROOT)
+        self.assertEqual(errors, [])
+        self.assertEqual(path, "Notes/Status - 2026-12-24.md")
 
     def test_clipper_template_is_valid_json(self):
         data = json.loads((ROOT / "templates" / "obsidian-clipper.json").read_text(encoding="utf-8"))
@@ -144,6 +150,78 @@ class TestMaintenance(VaultCase):
     def test_report_flag_writes_one_file(self):
         subprocess.run([sys.executable, str(ROOT / "scripts" / "vault_maintenance.py"), "--root", str(self.tmp), "--today", "2026-12-26", "--report"], check=True, capture_output=True)
         self.assertTrue((self.tmp / "00 Inbox" / "2026-12-26 Vault maintenance.md").exists())
+
+
+def status_note(date: str, body: str = "Status body", extra: str = "type: status\n") -> str:
+    title = f"Status - {date}"
+    return note(title, date=date, body=body, extra=extra)
+
+
+class TestFindLatestStatus(VaultCase):
+    def test_inbox_status_is_readable_before_filing(self):
+        self.write("Notes/Status - 2026-12-24.md", status_note("2026-12-24", body="Filed"))
+        self.write("00 Inbox/Status - 2026-12-26.md", status_note("2026-12-26", body="Draft"))
+        path, errors = find_latest_status.run(self.tmp)
+        self.assertEqual(errors, [])
+        self.assertEqual(path, "00 Inbox/Status - 2026-12-26.md")
+
+    def test_ordinary_inbox_notes_and_clippings_are_ignored(self):
+        self.write("Notes/Status - 2026-12-24.md", status_note("2026-12-24"))
+        self.write("00 Inbox/2026-12-27 Idea - status meeting.md", note("Idea - status meeting", date="2026-12-27"))
+        self.write(
+            "00 Inbox/2026-12-27 Clipping - Status - 2026-12-27.md",
+            note("Clipping - Status", date="2026-12-27", extra="type: source\n"),
+        )
+        self.write(
+            "00 Inbox/Status - 2026-12-27.md",
+            note("Status - 2026-12-27", date="2026-12-27", extra="type: note\n"),
+        )
+        path, errors = find_latest_status.run(self.tmp)
+        self.assertEqual(errors, [])
+        self.assertEqual(path, "Notes/Status - 2026-12-24.md")
+
+    def test_same_day_higher_n_wins_across_folders(self):
+        self.write("Notes/Status - 2026-12-24.md", status_note("2026-12-24"))
+        self.write("00 Inbox/Status - 2026-12-24-2.md", status_note("2026-12-24", body="Second"))
+        path, errors = find_latest_status.run(self.tmp)
+        self.assertEqual(errors, [])
+        self.assertEqual(path, "00 Inbox/Status - 2026-12-24-2.md")
+
+    def test_identical_filed_copy_is_one_note(self):
+        text = status_note("2026-12-24", body="Same")
+        self.write("00 Inbox/Status - 2026-12-24.md", text)
+        self.write("Notes/Status - 2026-12-24.md", text)
+        path, errors = find_latest_status.run(self.tmp)
+        self.assertEqual(errors, [])
+        self.assertEqual(path, "Notes/Status - 2026-12-24.md")
+
+    def test_conflicting_duplicate_stops(self):
+        self.write("00 Inbox/Status - 2026-12-24.md", status_note("2026-12-24", body="Inbox copy"))
+        self.write("Notes/Status - 2026-12-24.md", status_note("2026-12-24", body="Filed copy"))
+        path, errors = find_latest_status.run(self.tmp)
+        self.assertIsNone(path)
+        self.assertTrue(any("different contents" in e for e in errors))
+
+    def test_date_mismatch_stops(self):
+        self.write(
+            "00 Inbox/Status - 2026-12-24.md",
+            status_note("2026-12-24").replace("date: 2026-12-24", "date: 2026-12-25"),
+        )
+        path, errors = find_latest_status.run(self.tmp)
+        self.assertIsNone(path)
+        self.assertTrue(any("does not match the file name" in e for e in errors))
+
+    def test_private_status_is_ignored(self):
+        self.write("Notes/Status - 2026-12-24.md", status_note("2026-12-24"))
+        self.write("Private/Status - 2026-12-27.md", status_note("2026-12-27", body="Secret"))
+        path, errors = find_latest_status.run(self.tmp)
+        self.assertEqual(errors, [])
+        self.assertEqual(path, "Notes/Status - 2026-12-24.md")
+
+    def test_none_found(self):
+        path, errors = find_latest_status.run(self.tmp)
+        self.assertEqual(errors, [])
+        self.assertIsNone(path)
 
 
 class TestHandoffs(unittest.TestCase):

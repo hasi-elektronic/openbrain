@@ -28,9 +28,12 @@ Welcome to your second brain. Everything new goes to [[00 Inbox/Inbox|the inbox]
 
 - [[Project - Community workshop series]] is in planning.
 - [[Decision - Inbox first]] explains why new notes start in the inbox.
+- The fictional example status note is [[Status - 2026-12-24]].
 
 ## Map
 
 - [[Projects/INDEX|Project map]]
 - [[docs/conventions|Conventions]]
 - [[docs/ai-assistants|Working with AI assistants]]
+- [[docs/startup|Startup and handoff]]
+- [[docs/handoffs|Handoffs]]

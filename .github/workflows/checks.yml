@@ -22,6 +22,8 @@ jobs:
         run: python3 scripts/check_vault.py
       - name: Handoff files
         run: python3 scripts/check_handoffs.py
+      - name: Latest status note
+        run: python3 scripts/find_latest_status.py
       - name: Maintenance report runs read-only
         run: python3 scripts/vault_maintenance.py > /dev/null
       - name: Tests

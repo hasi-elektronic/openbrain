@@ -4,8 +4,8 @@
 
 | Folder | Purpose | Who writes |
 | --- | --- | --- |
-| `00 Inbox/` | Everything new | Anyone, including assistants and the Web Clipper |
-| `Notes/` | Filed notes, flat | The curator |
+| `00 Inbox/` | Everything new. A draft status note uses `Status - YYYY-MM-DD.md` or `Status - YYYY-MM-DD-N.md`, and frontmatter `type: status` | Anyone, including assistants and the Web Clipper |
+| `Notes/` | Filed notes, flat. A filed status note keeps the same file-name pattern and `type: status` | The curator |
 | `Sources/` | Processed sources | The curator |
 | `Daily/` | Daily notes | The owner or the curator |
 | `Categories/` | Topic pages and Bases dashboards | The owner |
@@ -17,11 +17,13 @@
 
 Do not add new top-level folders. Use `categories` for topics.
 
+How to find the latest status note is defined in [`docs/startup.md`](startup.md).
+
 ## Frontmatter
 
 Required: `title`, `date`, `categories`, `owner`.
 
-Recommended: `type` (`note`, `source`, `decision`, `project`, `daily`), `status` for projects and decisions, `updated` when a note changes, `aliases` for alternative names.
+Recommended: `type` (`note`, `source`, `decision`, `project`, `daily`, `status`), `status` for projects and decisions, `updated` when a note changes, `aliases` for alternative names. A status note must use `type: status`.
 
 `categories` is a list of links to category pages:
 

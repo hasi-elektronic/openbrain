@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "task_id": "HO-20261227-replace-startup-pr",
+  "revision": 1,
+  "previous_revision_sha256": null,
+  "based_on_commit": "a27660f2ef2986f5c4ca1adaa7d426a9628c332c",
+  "updated_at": "2026-12-27T12:15:34Z",
+  "author": {
+    "platform": "Cursor",
+    "agent": "Cloud agent"
+  },
+  "purpose": "Replace the startup and handoff workflow proposal with one new pull request, and make status notes in the inbox readable.",
+  "latest_request": {
+    "summary": "Reapply the startup workflow as a new commit from main, keep personal contact data out of the public history, and let agents read inbox status notes.",
+    "source": "Owner request, 2026-12-27",
+    "received_at": "2026-12-27T12:13:00Z"
+  },
+  "status": "ready_for_handoff",
+  "sources": [
+    {
+      "id": "main",
+      "url": "https://github.com/hasi-elektronic/openbrain/commit/a27660f2ef2986f5c4ca1adaa7d426a9628c332c",
+      "observed_at": "2026-12-27T12:14:00Z"
+    }
+  ],
+  "verified": [
+    {
+      "summary": "Open pull requests were PR 2 and PR 3. No earlier replacement pull request existed.",
+      "source_ids": ["main"],
+      "observed_at": "2026-12-27T12:14:00Z"
+    },
+    {
+      "summary": "Vault check, handoff check, status-note finder and unit tests passed on the working tree.",
+      "source_ids": ["main"],
+      "observed_at": "2026-12-27T12:15:34Z"
+    }
+  ],
+  "done": [
+    {
+      "summary": "Reapplied the startup and handoff workflow on a new branch from main, without reusing the previous commit.",
+      "source_ids": ["main"],
+      "observed_at": "2026-12-27T12:15:34Z"
+    },
+    {
+      "summary": "Defined how to identify status notes in Notes and 00 Inbox, including same-day notes, identical filed copies, and conflicts.",
+      "source_ids": ["main"],
+      "observed_at": "2026-12-27T12:15:34Z"
+    }
+  ],
+  "unknown": [
+    "Obsidian rendering of the new notes was not tested.",
+    "Live assistant behaviour against a vault with no status note was not tested."
+  ],
+  "next_step": {
+    "owner": "Owner",
+    "action": "Review the new draft pull request, then close the previous startup workflow pull request if the replacement is accepted.",
+    "needs_owner": true
+  },
+  "controls": {
+    "merge_requires_owner": true,
+    "privacy_reviewed": true,
+    "no_sensitive_data": true,
+    "authority_note": "This handoff records work and grants no permission to merge, publish, send, spend or delete."
+  }
+}
