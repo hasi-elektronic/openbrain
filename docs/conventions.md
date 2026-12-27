@@ -5,7 +5,7 @@
 | Folder | Purpose | Who writes |
 | --- | --- | --- |
 | `00 Inbox/` | Everything new | Anyone, including assistants and the Web Clipper |
-| `Notes/` | Filed notes, flat | The curator |
+| `Notes/` | Filed notes, flat. Status notes use `Status - YYYY-MM-DD.md`, or `Status - YYYY-MM-DD-N.md` for a later note on the same date | The curator |
 | `Sources/` | Processed sources | The curator |
 | `Daily/` | Daily notes | The owner or the curator |
 | `Categories/` | Topic pages and Bases dashboards | The owner |
@@ -16,6 +16,8 @@
 | `Private/` | Personal and confidential notes, git-ignored | The owner |
 
 Do not add new top-level folders. Use `categories` for topics.
+
+How to find the latest status note is defined in [`docs/startup.md`](startup.md).
 
 ## Frontmatter
 

@@ -8,6 +8,7 @@ Thanks for helping improve this template.
 - Keep it private by default. Nothing may encourage storing secrets or committing `Private/`.
 - Demo content must stay fictional. Do not add real names, companies, addresses, e-mail addresses or phone numbers.
 - Write documentation in plain English.
+- Assistants follow the startup and handoff workflow in `AGENTS.md` and `docs/startup.md`.
 
 ## How to propose a change
 

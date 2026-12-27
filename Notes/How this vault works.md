@@ -19,3 +19,5 @@ The rules behind this are recorded in [[Decision - Inbox first]]. The weekly rou
 ## Related
 
 - [[Home]]
+- [[Status - 2026-12-24]]
+- [[docs/startup|Startup and handoff]]
