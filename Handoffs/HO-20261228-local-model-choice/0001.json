@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "task_id": "HO-20261228-open-knowledge-share",
+  "task_id": "HO-20261228-local-model-choice",
   "revision": 1,
   "previous_revision_sha256": null,
   "based_on_commit": "0000000000000000000000000000000000000000",
@@ -9,40 +9,40 @@
     "platform": "Example assistant A",
     "agent": "Fictional demo"
   },
-  "purpose": "Capture a fictional source note on open knowledge sharing and leave a handoff for the next assistant.",
+  "purpose": "Compare three fictional local AI models and leave a handoff for a decision recommendation.",
   "latest_request": {
-    "summary": "Write a short source note from a fictional article and record the next step.",
+    "summary": "Write a sourced research note on Lumen-3B, Nimbus-7B and Quill-1B.",
     "source": "Fictional demo request, 2026-12-28",
     "received_at": "2026-12-28T08:50:00Z"
   },
   "status": "ready_for_handoff",
   "sources": [
     {
-      "id": "open-knowledge-article",
-      "url": "https://example.com/open-knowledge-sharing",
+      "id": "local-model-notes",
+      "url": "https://example.com/local-model-notes-2026",
       "observed_at": "2026-12-28T08:55:00Z"
     }
   ],
   "verified": [
     {
-      "summary": "The fictional article URL is recorded on the inbox source draft.",
-      "source_ids": ["open-knowledge-article"],
+      "summary": "The fictional source lists memory, strength and limit for Lumen-3B, Nimbus-7B and Quill-1B.",
+      "source_ids": ["local-model-notes"],
       "observed_at": "2026-12-28T08:55:00Z"
     }
   ],
   "done": [
     {
-      "summary": "Wrote the fictional inbox note 00 Inbox/2026-12-28 Source draft - open knowledge sharing.md with the source URL.",
-      "source_ids": ["open-knowledge-article"],
+      "summary": "Wrote 00 Inbox/2026-12-28 Research - three local AI models.md with the source URL and the three-model comparison.",
+      "source_ids": ["local-model-notes"],
       "observed_at": "2026-12-28T09:00:00Z"
     }
   ],
   "unknown": [
-    "This example is illustrative. No live assistant run was performed."
+    "Which machine will run the model is not recorded in this demo."
   ],
   "next_step": {
     "owner": "Example assistant B",
-    "action": "Read this handoff from the same GitHub repository and continue the fictional note.",
+    "action": "Read the research note from this GitHub repository and write a decision recommendation.",
     "needs_owner": false
   },
   "controls": {
