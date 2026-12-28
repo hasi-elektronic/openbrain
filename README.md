@@ -31,6 +31,30 @@ Most second-brain setups fail in one of two ways: folders multiply until nobody 
 - **Handoffs instead of memory.** Every piece of work can leave a small JSON handoff: what was asked, what was verified, what is unknown, and the single next step.
 - **Review before main.** Changes arrive as pull requests. Checks run automatically. A human decides what gets merged.
 
+## Two assistants, one local-model choice
+
+This example is fictional. GitHub holds the shared files; Obsidian is the viewing interface. You can read the flow here, then open the linked files in the GitHub browser.
+
+**Before.** Assistant A leaves a sourced research note on three local models:
+
+- Lumen-3B: 8 GB RAM, offline weekly summaries, slower on long notes
+- Nimbus-7B: 16 GB RAM, stronger multi-note summaries, needs more memory
+- Quill-1B: 4 GB RAM, fastest, weaker when several notes must be compared
+
+Source: `https://example.com/local-model-notes-2026`
+
+Handoff next step: Assistant B reads that note from this repository and writes a decision recommendation.
+
+**After.** Assistant B recommends: start with Lumen-3B for offline weekly summaries; use Nimbus-7B only on a machine with 16 GB RAM; keep Quill-1B as a fallback for short notes.
+
+Detailed files: [research note](<00 Inbox/2026-12-28 Research - three local AI models.md>), [handoff 0001](Handoffs/HO-20261228-local-model-choice/0001.json), [handoff 0002](Handoffs/HO-20261228-local-model-choice/0002.json), [decision recommendation](<00 Inbox/2026-12-28 Decision draft - local model recommendation.md>).
+
+Copy this starter instruction into your assistant:
+
+```
+Read AGENTS.md first and follow it. Read Home.md next. Write new notes only to 00 Inbox/. If the work continues an earlier task, read the latest handoff for that task ID. Never write secrets, and never put personal material outside Private/. Leave a handoff when you stop, and propose changes as a pull request. Do not merge.
+```
+
 ## How it works
 
 ```mermaid

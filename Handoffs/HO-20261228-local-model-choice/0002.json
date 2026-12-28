@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "task_id": "HO-20261228-local-model-choice",
+  "revision": 2,
+  "previous_revision_sha256": "61309bafddcbe00fb0756ff3b0328f0e3d24a6ef3cce670759fb124a50112897",
+  "based_on_commit": "0000000000000000000000000000000000000000",
+  "updated_at": "2026-12-28T10:00:00Z",
+  "author": {
+    "platform": "Example assistant B",
+    "agent": "Fictional demo"
+  },
+  "purpose": "Compare three fictional local AI models and leave a handoff for a decision recommendation.",
+  "latest_request": {
+    "summary": "Read the research note from the same GitHub repository and write a decision recommendation.",
+    "source": "Fictional demo request, 2026-12-28",
+    "received_at": "2026-12-28T09:50:00Z"
+  },
+  "status": "ready_for_handoff",
+  "sources": [
+    {
+      "id": "local-model-notes",
+      "url": "https://example.com/local-model-notes-2026",
+      "observed_at": "2026-12-28T09:55:00Z"
+    },
+    {
+      "id": "handoff-0001",
+      "url": "https://example.com/handoffs/HO-20261228-local-model-choice/0001.json",
+      "observed_at": "2026-12-28T09:52:00Z"
+    }
+  ],
+  "verified": [
+    {
+      "summary": "Handoff 0001 asked Assistant B to write a decision recommendation from the research note.",
+      "source_ids": ["handoff-0001"],
+      "observed_at": "2026-12-28T09:52:00Z"
+    }
+  ],
+  "done": [
+    {
+      "summary": "Wrote 00 Inbox/2026-12-28 Decision draft - local model recommendation.md: start with Lumen-3B, use Nimbus-7B only with 16 GB RAM, keep Quill-1B as a short-note fallback.",
+      "source_ids": ["handoff-0001", "local-model-notes"],
+      "observed_at": "2026-12-28T10:00:00Z"
+    }
+  ],
+  "unknown": [
+    "The owner has not chosen a machine for the demo."
+  ],
+  "next_step": {
+    "owner": "Owner",
+    "action": "Review the decision recommendation in the GitHub browser view.",
+    "needs_owner": true
+  },
+  "controls": {
+    "merge_requires_owner": true,
+    "privacy_reviewed": true,
+    "no_sensitive_data": true,
+    "authority_note": "Fictional demo handoff. It records work and grants no permission."
+  }
+}

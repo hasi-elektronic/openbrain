@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task_id": "HO-20261228-local-model-choice",
+  "revision": 1,
+  "previous_revision_sha256": null,
+  "based_on_commit": "0000000000000000000000000000000000000000",
+  "updated_at": "2026-12-28T09:00:00Z",
+  "author": {
+    "platform": "Example assistant A",
+    "agent": "Fictional demo"
+  },
+  "purpose": "Compare three fictional local AI models and leave a handoff for a decision recommendation.",
+  "latest_request": {
+    "summary": "Write a sourced research note on Lumen-3B, Nimbus-7B and Quill-1B.",
+    "source": "Fictional demo request, 2026-12-28",
+    "received_at": "2026-12-28T08:50:00Z"
+  },
+  "status": "ready_for_handoff",
+  "sources": [
+    {
+      "id": "local-model-notes",
+      "url": "https://example.com/local-model-notes-2026",
+      "observed_at": "2026-12-28T08:55:00Z"
+    }
+  ],
+  "verified": [
+    {
+      "summary": "The fictional source lists memory, strength and limit for Lumen-3B, Nimbus-7B and Quill-1B.",
+      "source_ids": ["local-model-notes"],
+      "observed_at": "2026-12-28T08:55:00Z"
+    }
+  ],
+  "done": [
+    {
+      "summary": "Wrote 00 Inbox/2026-12-28 Research - three local AI models.md with the source URL and the three-model comparison.",
+      "source_ids": ["local-model-notes"],
+      "observed_at": "2026-12-28T09:00:00Z"
+    }
+  ],
+  "unknown": [
+    "Which machine will run the model is not recorded in this demo."
+  ],
+  "next_step": {
+    "owner": "Example assistant B",
+    "action": "Read the research note from this GitHub repository and write a decision recommendation.",
+    "needs_owner": false
+  },
+  "controls": {
+    "merge_requires_owner": true,
+    "privacy_reviewed": true,
+    "no_sensitive_data": true,
+    "authority_note": "Fictional demo handoff. It records work and grants no permission."
+  }
+}
