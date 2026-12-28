@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "task_id": "HO-20261228-open-knowledge-share",
+  "revision": 2,
+  "previous_revision_sha256": "76274de902d94122b531eba2ed297edb85923980349e10a3a40e8ef086a2c34e",
+  "based_on_commit": "0000000000000000000000000000000000000000",
+  "updated_at": "2026-12-28T10:00:00Z",
+  "author": {
+    "platform": "Example assistant B",
+    "agent": "Fictional demo"
+  },
+  "purpose": "Capture a fictional source note on open knowledge sharing and leave a handoff for the next assistant.",
+  "latest_request": {
+    "summary": "Read the previous handoff from the same GitHub repository and continue the fictional note.",
+    "source": "Fictional demo request, 2026-12-28",
+    "received_at": "2026-12-28T09:50:00Z"
+  },
+  "status": "ready_for_handoff",
+  "sources": [
+    {
+      "id": "open-knowledge-article",
+      "url": "https://example.com/open-knowledge-sharing",
+      "observed_at": "2026-12-28T09:55:00Z"
+    },
+    {
+      "id": "handoff-0001",
+      "url": "https://example.com/handoffs/HO-20261228-open-knowledge-share/0001.json",
+      "observed_at": "2026-12-28T09:52:00Z"
+    }
+  ],
+  "verified": [
+    {
+      "summary": "The previous handoff named Example assistant B as the next owner and asked it to continue from the same repository.",
+      "source_ids": ["handoff-0001"],
+      "observed_at": "2026-12-28T09:52:00Z"
+    }
+  ],
+  "done": [
+    {
+      "summary": "Read 0001.json and the fictional source draft, then wrote 00 Inbox/2026-12-28 Note draft - open knowledge next step.md.",
+      "source_ids": ["handoff-0001", "open-knowledge-article"],
+      "observed_at": "2026-12-28T10:00:00Z"
+    }
+  ],
+  "unknown": [
+    "This example is illustrative. No live assistant run was performed.",
+    "Obsidian rendering of these example files was not tested."
+  ],
+  "next_step": {
+    "owner": "Owner",
+    "action": "Review the two fictional inbox drafts in the GitHub browser view.",
+    "needs_owner": true
+  },
+  "controls": {
+    "merge_requires_owner": true,
+    "privacy_reviewed": true,
+    "no_sensitive_data": true,
+    "authority_note": "Fictional demo handoff. It records work and grants no permission."
+  }
+}

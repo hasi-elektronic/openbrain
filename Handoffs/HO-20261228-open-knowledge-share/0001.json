@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task_id": "HO-20261228-open-knowledge-share",
+  "revision": 1,
+  "previous_revision_sha256": null,
+  "based_on_commit": "0000000000000000000000000000000000000000",
+  "updated_at": "2026-12-28T09:00:00Z",
+  "author": {
+    "platform": "Example assistant A",
+    "agent": "Fictional demo"
+  },
+  "purpose": "Capture a fictional source note on open knowledge sharing and leave a handoff for the next assistant.",
+  "latest_request": {
+    "summary": "Write a short source note from a fictional article and record the next step.",
+    "source": "Fictional demo request, 2026-12-28",
+    "received_at": "2026-12-28T08:50:00Z"
+  },
+  "status": "ready_for_handoff",
+  "sources": [
+    {
+      "id": "open-knowledge-article",
+      "url": "https://example.com/open-knowledge-sharing",
+      "observed_at": "2026-12-28T08:55:00Z"
+    }
+  ],
+  "verified": [
+    {
+      "summary": "The fictional article URL is recorded on the inbox source draft.",
+      "source_ids": ["open-knowledge-article"],
+      "observed_at": "2026-12-28T08:55:00Z"
+    }
+  ],
+  "done": [
+    {
+      "summary": "Wrote the fictional inbox note 00 Inbox/2026-12-28 Source draft - open knowledge sharing.md with the source URL.",
+      "source_ids": ["open-knowledge-article"],
+      "observed_at": "2026-12-28T09:00:00Z"
+    }
+  ],
+  "unknown": [
+    "This example is illustrative. No live assistant run was performed."
+  ],
+  "next_step": {
+    "owner": "Example assistant B",
+    "action": "Read this handoff from the same GitHub repository and continue the fictional note.",
+    "needs_owner": false
+  },
+  "controls": {
+    "merge_requires_owner": true,
+    "privacy_reviewed": true,
+    "no_sensitive_data": true,
+    "authority_note": "Fictional demo handoff. It records work and grants no permission."
+  }
+}

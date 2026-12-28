@@ -31,6 +31,19 @@ Most second-brain setups fail in one of two ways: folders multiply until nobody 
 - **Handoffs instead of memory.** Every piece of work can leave a small JSON handoff: what was asked, what was verified, what is unknown, and the single next step.
 - **Review before main.** Changes arrive as pull requests. Checks run automatically. A human decides what gets merged.
 
+## See two assistants share one note
+
+This short example is **illustrative and fictional**. It was not run as a live test of any assistant. You can follow it in the GitHub browser view in a few minutes, with nothing to install.
+
+GitHub holds the shared files. Obsidian is the viewing interface for the same Markdown and JSON.
+
+1. Open the fictional inbox note that **Example assistant A** wrote, including its source: [source draft](<00 Inbox/2026-12-28 Source draft - open knowledge sharing.md>)
+2. Open the handoff record that the same assistant left: [0001.json](Handoffs/HO-20261228-open-knowledge-share/0001.json)
+3. A second assistant, **Example assistant B**, reads that record from the same GitHub repository and continues the work. Open the later handoff: [0002.json](Handoffs/HO-20261228-open-knowledge-share/0002.json)
+4. Open the continuation note: [next-step draft](<00 Inbox/2026-12-28 Note draft - open knowledge next step.md>)
+
+The first handoff names the next step. The second handoff records that the next assistant read the same repository and continued from that step. A handoff records work. It never grants permission to merge or publish.
+
 ## How it works
 
 ```mermaid

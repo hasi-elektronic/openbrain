@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "task_id": "HO-20261228-readme-ai-example",
+  "revision": 1,
+  "previous_revision_sha256": null,
+  "based_on_commit": "a27660f2ef2986f5c4ca1adaa7d426a9628c332c",
+  "updated_at": "2026-12-28T13:40:00Z",
+  "author": {
+    "platform": "Cursor",
+    "agent": "Cloud agent"
+  },
+  "purpose": "Add a short fictional README example that shows two assistants sharing notes through GitHub, with Obsidian as the viewing interface.",
+  "latest_request": {
+    "summary": "Add a clickable English README example near the top, using only fictional files, and open a draft pull request.",
+    "source": "Owner request, 2026-12-28",
+    "received_at": "2026-12-28T13:30:00Z"
+  },
+  "status": "ready_for_handoff",
+  "sources": [
+    {
+      "id": "main",
+      "url": "https://github.com/hasi-elektronic/openbrain/commit/a27660f2ef2986f5c4ca1adaa7d426a9628c332c",
+      "observed_at": "2026-12-28T13:32:00Z"
+    }
+  ],
+  "verified": [
+    {
+      "summary": "Vault check, handoff check, maintenance report and unit tests passed on the working tree.",
+      "source_ids": ["main"],
+      "observed_at": "2026-12-28T13:40:00Z"
+    }
+  ],
+  "done": [
+    {
+      "summary": "Added a fictional README example and clickable demo files for a two-assistant handoff.",
+      "source_ids": ["main"],
+      "observed_at": "2026-12-28T13:40:00Z"
+    }
+  ],
+  "unknown": [
+    "GitHub rendering of the new README links was not tested in a browser.",
+    "Obsidian rendering of the new example notes was not tested.",
+    "No live assistant run of the fictional example was performed."
+  ],
+  "next_step": {
+    "owner": "Owner",
+    "action": "Review the draft pull request. Do not merge or publish without separate approval.",
+    "needs_owner": true
+  },
+  "controls": {
+    "merge_requires_owner": true,
+    "privacy_reviewed": true,
+    "no_sensitive_data": true,
+    "authority_note": "This handoff records work and grants no permission to merge, publish, send, spend or delete."
+  }
+}
